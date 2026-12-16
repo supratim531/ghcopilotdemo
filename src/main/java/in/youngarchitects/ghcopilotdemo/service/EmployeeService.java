@@ -1,0 +1,23 @@
+package in.youngarchitects.ghcopilotdemo.service;
+
+import java.util.List;
+
+import in.youngarchitects.ghcopilotdemo.entity.Employee;
+
+public interface EmployeeService {
+
+	Employee saveEmployee(Employee employee);
+
+	List<Employee> findAllEmployees();
+
+	Employee findEmployeeById(Integer empId);
+
+	List<Employee> findEmployeesByEmpName(String empName);
+
+	Employee findEmployeeByCorpKey(String corpKey);
+
+	Employee findEmployeeByEmail(String email);
+
+	Employee findEmployeeByPhone(String phone);
+
+}
