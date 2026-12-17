@@ -35,8 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	@Override
 	public List<Employee> findEmployeesByEmpName(String empName) {
-		// TODO Auto-generated method stub
-		return null;
+		return employeeRepository.findByEmpName(empName);
 	}
 
 	@Override

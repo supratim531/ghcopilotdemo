@@ -1,6 +1,7 @@
 package in.youngarchitects.ghcopilotdemo;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -47,6 +48,23 @@ class GhcopilotdemoApplicationTests {
 	void returnsNotFoundWhenEmployeeIdDoesNotExist() throws Exception {
 		mockMvc.perform(get("/api/v1/emp/{empId}", 9999))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void findsEmployeesByName() throws Exception {
+		Employee employee = employeeRepository.save(Employee.builder().empName("Ada Lovelace").build());
+
+		mockMvc.perform(get("/api/v1/emp/name").queryParam("empName", "Ada Lovelace"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[0].empId").value(employee.getEmpId()))
+				.andExpect(jsonPath("$[0].empName").value("Ada Lovelace"));
+	}
+
+	@Test
+	void returnsEmptyListWhenNoEmployeesMatchName() throws Exception {
+		mockMvc.perform(get("/api/v1/emp/name").queryParam("empName", "Unknown Employee"))
+				.andExpect(status().isOk())
+				.andExpect(content().json("[]"));
 	}
 
 }
