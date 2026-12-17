@@ -67,4 +67,23 @@ class GhcopilotdemoApplicationTests {
 				.andExpect(content().json("[]"));
 	}
 
+	@Test
+	void findsEmployeeByCorpKey() throws Exception {
+		Employee employee = employeeRepository.save(Employee.builder()
+				.empName("Ada Lovelace")
+				.corpKey("ada-001")
+				.build());
+
+		mockMvc.perform(get("/api/v1/emp/corp-key/{corpKey}", "ada-001"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.empId").value(employee.getEmpId()))
+				.andExpect(jsonPath("$.corpKey").value("ada-001"));
+	}
+
+	@Test
+	void returnsNotFoundWhenCorpKeyDoesNotExist() throws Exception {
+		mockMvc.perform(get("/api/v1/emp/corp-key/{corpKey}", "unknown-key"))
+				.andExpect(status().isNotFound());
+	}
+
 }

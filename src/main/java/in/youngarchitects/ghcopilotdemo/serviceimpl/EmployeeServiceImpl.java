@@ -40,8 +40,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	@Override
 	public Employee findEmployeeByCorpKey(String corpKey) {
-		// TODO Auto-generated method stub
-		return null;
+		return employeeRepository.findByCorpKey(corpKey)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found"));
 	}
 
 	@Override
