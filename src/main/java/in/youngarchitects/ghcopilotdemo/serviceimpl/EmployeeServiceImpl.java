@@ -3,7 +3,9 @@ package in.youngarchitects.ghcopilotdemo.serviceimpl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 import in.youngarchitects.ghcopilotdemo.repository.EmployeeRepository;
@@ -27,8 +29,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	@Override
 	public Employee findEmployeeById(Integer empId) {
-		// TODO Auto-generated method stub
-		return null;
+		return employeeRepository.findById(empId)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found"));
 	}
 
 	@Override

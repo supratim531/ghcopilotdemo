@@ -13,7 +13,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
 
 	List<Employee> findAll();
 
-	Optional<Employee> findByEmpId(Integer empId);
+	Optional<Employee> findById(Integer empId);
 
 	List<Employee> findByEmpName(String empName);
 
