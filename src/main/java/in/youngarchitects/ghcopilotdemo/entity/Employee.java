@@ -28,16 +28,16 @@ public class Employee {
 	@Column(name = "emp_name")
 	private String empName;
 
-	@Column(name = "corpkey")
+	@Column(name = "corpkey", unique = true, nullable = false)
 	private String corpKey;
 
 	@Column(name = "password")
 	private String password;
 
-	@Column(name = "email")
+	@Column(name = "email", unique = true, nullable = false)
 	private String email;
 
-	@Column(name = "phone")
+	@Column(name = "phone", unique = true, nullable = true)
 	private String phone;
 
 }

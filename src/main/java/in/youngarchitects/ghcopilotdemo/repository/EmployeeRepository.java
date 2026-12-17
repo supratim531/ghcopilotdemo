@@ -17,10 +17,10 @@ public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
 
 	List<Employee> findByEmpName(String empName);
 
-	List<Employee> findByCorpKey(String corpKey);
+	Optional<Employee> findByCorpKey(String corpKey);
 
-	List<Employee> findByEmail(String email);
+	Optional<Employee> findByEmail(String email);
 
-	List<Employee> findByPhone(String phone);
+	Optional<Employee> findByPhone(String phone);
 
 }
