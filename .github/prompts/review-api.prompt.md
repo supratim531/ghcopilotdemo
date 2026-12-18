@@ -1,5 +1,5 @@
 ---
-name: "Review API"
+name: "review-api"
 description: "Review a REST API for design, status codes, validation, error handling, security, and test coverage without modifying code"
 ---
 
