@@ -47,4 +47,9 @@ public class EmployeeController {
 		return ResponseEntity.ok(employeeService.saveEmployee(employee));
 	}
 
+	@PostMapping("/bulk")
+	public ResponseEntity<List<Employee>> saveEmployees(@RequestBody List<Employee> employees) {
+		return ResponseEntity.ok(employeeService.saveEmployees(employees));
+	}
+
 }

@@ -1,6 +1,7 @@
 package in.youngarchitects.ghcopilotdemo;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
@@ -84,6 +86,27 @@ class GhcopilotdemoApplicationTests {
 	void returnsNotFoundWhenCorpKeyDoesNotExist() throws Exception {
 		mockMvc.perform(get("/api/v1/emp/corp-key/{corpKey}", "unknown-key"))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void savesMultipleEmployees() throws Exception {
+		String employeesJson = """
+				[
+				  {"empName":"Ada Lovelace","corpKey":"ada-001"},
+				  {"empName":"Grace Hopper","corpKey":"grace-002"}
+				]
+				""";
+
+		mockMvc.perform(post("/api/v1/emp/bulk")
+					.contentType(MediaType.APPLICATION_JSON)
+					.content(employeesJson))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.length()").value(2))
+				.andExpect(jsonPath("$[0].empId").isNumber())
+				.andExpect(jsonPath("$[0].empName").value("Ada Lovelace"))
+				.andExpect(jsonPath("$[1].empName").value("Grace Hopper"));
+
+		org.junit.jupiter.api.Assertions.assertEquals(2, employeeRepository.count());
 	}
 
 }

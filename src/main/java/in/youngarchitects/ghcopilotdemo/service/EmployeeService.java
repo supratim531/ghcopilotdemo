@@ -8,6 +8,8 @@ public interface EmployeeService {
 
 	Employee saveEmployee(Employee employee);
 
+	List<Employee> saveEmployees(List<Employee> employees);
+
 	List<Employee> findAllEmployees();
 
 	Employee findEmployeeById(Integer empId);

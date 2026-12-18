@@ -23,6 +23,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 	}
 
 	@Override
+	public List<Employee> saveEmployees(List<Employee> employees) {
+		return employeeRepository.saveAll(employees);
+	}
+
+	@Override
 	public List<Employee> findAllEmployees() {
 		return employeeRepository.findAll();
 	}
