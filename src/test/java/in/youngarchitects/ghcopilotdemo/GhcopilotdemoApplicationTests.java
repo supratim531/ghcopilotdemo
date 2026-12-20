@@ -53,6 +53,20 @@ class GhcopilotdemoApplicationTests {
 	}
 
 	@Test
+	void findsAllEmployees() throws Exception {
+		Employee employee = employeeRepository.save(Employee.builder()
+				.empName("Ada Lovelace")
+				.corpKey("ada-001")
+				.email("ada@example.com")
+				.build());
+
+		mockMvc.perform(get("/api/v1/emp"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[0].empId").value(employee.getEmpId()))
+				.andExpect(jsonPath("$[0].empName").value("Ada Lovelace"));
+	}
+
+	@Test
 	void findsEmployeesByName() throws Exception {
 		Employee employee = employeeRepository.save(Employee.builder().empName("Ada Lovelace").build());
 

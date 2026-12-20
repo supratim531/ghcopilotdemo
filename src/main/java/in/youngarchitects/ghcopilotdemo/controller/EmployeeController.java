@@ -2,7 +2,6 @@ package in.youngarchitects.ghcopilotdemo.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,15 +13,16 @@ import org.springframework.web.bind.annotation.RestController;
 
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 import in.youngarchitects.ghcopilotdemo.service.EmployeeService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping(path = "/api/v1/emp")
 public class EmployeeController {
 
-	@Autowired
-	private EmployeeService employeeService;
+	private final EmployeeService employeeService;
 
-	@GetMapping("")
+	@GetMapping
 	public ResponseEntity<List<Employee>> findAllEmployees() {
 		return ResponseEntity.ok(employeeService.findAllEmployees());
 	}
