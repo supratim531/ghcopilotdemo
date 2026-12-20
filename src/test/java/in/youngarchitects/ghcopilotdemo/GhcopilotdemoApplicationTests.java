@@ -1,6 +1,7 @@
 package in.youngarchitects.ghcopilotdemo;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -99,6 +100,35 @@ class GhcopilotdemoApplicationTests {
 	@Test
 	void returnsNotFoundWhenCorpKeyDoesNotExist() throws Exception {
 		mockMvc.perform(get("/api/v1/emp/corp-key/{corpKey}", "unknown-key"))
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void patchesOnlyProvidedEmployeeFieldsAndIgnoresNulls() throws Exception {
+		Employee employee = employeeRepository.save(Employee.builder()
+				.empName("Ada Lovelace")
+				.corpKey("ada-001")
+				.email("ada@example.com")
+				.phone("555-0100")
+				.build());
+
+		mockMvc.perform(patch("/api/v1/emp/{empId}", employee.getEmpId())
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("""
+							{"empName":"Grace Hopper","email":null,"corpKey":null,"phone":null}
+							"""))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.empName").value("Grace Hopper"))
+				.andExpect(jsonPath("$.corpKey").value("ada-001"))
+				.andExpect(jsonPath("$.email").value("ada@example.com"))
+				.andExpect(jsonPath("$.phone").value("555-0100"));
+	}
+
+	@Test
+	void returnsNotFoundWhenPatchingMissingEmployee() throws Exception {
+		mockMvc.perform(patch("/api/v1/emp/{empId}", 9999)
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("{\"empName\":\"Grace Hopper\"}"))
 				.andExpect(status().isNotFound());
 	}
 

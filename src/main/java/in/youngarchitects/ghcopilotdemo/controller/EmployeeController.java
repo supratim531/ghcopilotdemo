@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import in.youngarchitects.ghcopilotdemo.dto.EmployeePatchRequest;
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 import in.youngarchitects.ghcopilotdemo.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +42,13 @@ public class EmployeeController {
 	@GetMapping("/corp-key/{corpKey}")
 	public ResponseEntity<Employee> findEmployeeByCorpKey(@PathVariable String corpKey) {
 		return ResponseEntity.ok(employeeService.findEmployeeByCorpKey(corpKey));
+	}
+
+	@PatchMapping("/{empId}")
+	public ResponseEntity<Employee> patchEmployee(
+			@PathVariable Integer empId,
+			@RequestBody EmployeePatchRequest employeePatchRequest) {
+		return ResponseEntity.ok(employeeService.patchEmployee(empId, employeePatchRequest));
 	}
 
 	@PostMapping("")

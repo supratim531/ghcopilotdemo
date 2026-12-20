@@ -2,20 +2,21 @@ package in.youngarchitects.ghcopilotdemo.serviceimpl;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import in.youngarchitects.ghcopilotdemo.dto.EmployeePatchRequest;
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 import in.youngarchitects.ghcopilotdemo.repository.EmployeeRepository;
 import in.youngarchitects.ghcopilotdemo.service.EmployeeService;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class EmployeeServiceImpl implements EmployeeService {
 
-	@Autowired
-	private EmployeeRepository employeeRepository;
+	private final EmployeeRepository employeeRepository;
 
 	@Override
 	public Employee saveEmployee(Employee employee) {
@@ -47,6 +48,31 @@ public class EmployeeServiceImpl implements EmployeeService {
 	public Employee findEmployeeByCorpKey(String corpKey) {
 		return employeeRepository.findByCorpKey(corpKey)
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found"));
+	}
+
+	@Override
+	public Employee patchEmployee(Integer empId, EmployeePatchRequest employeePatchRequest) {
+		if (employeePatchRequest == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Patch request must not be null");
+		}
+
+		Employee employee = findEmployeeById(empId);
+		if (employeePatchRequest.getEmpName() != null) {
+			employee.setEmpName(employeePatchRequest.getEmpName());
+		}
+		if (employeePatchRequest.getCorpKey() != null) {
+			employee.setCorpKey(employeePatchRequest.getCorpKey());
+		}
+		if (employeePatchRequest.getPassword() != null) {
+			employee.setPassword(employeePatchRequest.getPassword());
+		}
+		if (employeePatchRequest.getEmail() != null) {
+			employee.setEmail(employeePatchRequest.getEmail());
+		}
+		if (employeePatchRequest.getPhone() != null) {
+			employee.setPhone(employeePatchRequest.getPhone());
+		}
+		return employeeRepository.save(employee);
 	}
 
 	@Override

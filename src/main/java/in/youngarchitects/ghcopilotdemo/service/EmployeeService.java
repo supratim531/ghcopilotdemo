@@ -2,6 +2,7 @@ package in.youngarchitects.ghcopilotdemo.service;
 
 import java.util.List;
 
+import in.youngarchitects.ghcopilotdemo.dto.EmployeePatchRequest;
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 
 public interface EmployeeService {
@@ -17,6 +18,8 @@ public interface EmployeeService {
 	List<Employee> findEmployeesByEmpName(String empName);
 
 	Employee findEmployeeByCorpKey(String corpKey);
+
+	Employee patchEmployee(Integer empId, EmployeePatchRequest employeePatchRequest);
 
 	Employee findEmployeeByEmail(String email);
 
