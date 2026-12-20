@@ -1,6 +1,6 @@
 # Spring Boot Guidelines
 
-- Use Java 21.
+- Use Java 17.
 - Use Spring Boot 3.x.
 - Use constructor injection only.
 - Never use field injection.
