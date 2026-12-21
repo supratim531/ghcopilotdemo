@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import in.youngarchitects.ghcopilotdemo.dto.EmployeePatchRequest;
+import in.youngarchitects.ghcopilotdemo.dto.EmployeeUpdateRequest;
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 import in.youngarchitects.ghcopilotdemo.repository.EmployeeRepository;
 import in.youngarchitects.ghcopilotdemo.service.EmployeeService;
@@ -71,6 +72,31 @@ public class EmployeeServiceImpl implements EmployeeService {
 		}
 		if (employeePatchRequest.getPhone() != null) {
 			employee.setPhone(employeePatchRequest.getPhone());
+		}
+		return employeeRepository.save(employee);
+	}
+
+	@Override
+	public Employee updateEmployee(Integer empId, EmployeeUpdateRequest employeeUpdateRequest) {
+		if (employeeUpdateRequest == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Update request must not be null");
+		}
+		if (!employeeUpdateRequest.isCorpKeyProvided() || employeeUpdateRequest.getCorpKey() == null
+				|| !employeeUpdateRequest.isEmailProvided() || employeeUpdateRequest.getEmail() == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "corpKey and email are required");
+		}
+
+		Employee employee = findEmployeeById(empId);
+		if (employeeUpdateRequest.isEmpNameProvided()) {
+			employee.setEmpName(employeeUpdateRequest.getEmpName());
+		}
+		employee.setCorpKey(employeeUpdateRequest.getCorpKey());
+		if (employeeUpdateRequest.isPasswordProvided()) {
+			employee.setPassword(employeeUpdateRequest.getPassword());
+		}
+		employee.setEmail(employeeUpdateRequest.getEmail());
+		if (employeeUpdateRequest.isPhoneProvided()) {
+			employee.setPhone(employeeUpdateRequest.getPhone());
 		}
 		return employeeRepository.save(employee);
 	}

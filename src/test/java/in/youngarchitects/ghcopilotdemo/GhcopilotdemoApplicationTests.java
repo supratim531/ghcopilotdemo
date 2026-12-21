@@ -3,6 +3,7 @@ package in.youngarchitects.ghcopilotdemo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -129,6 +130,40 @@ class GhcopilotdemoApplicationTests {
 		mockMvc.perform(patch("/api/v1/emp/{empId}", 9999)
 					.contentType(MediaType.APPLICATION_JSON)
 					.content("{\"empName\":\"Grace Hopper\"}"))
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void updatesEmployeeAndPreservesOmittedNullableFields() throws Exception {
+		Employee employee = employeeRepository.save(Employee.builder()
+				.empName("Ada Lovelace")
+				.corpKey("ada-001")
+				.password("old-password")
+				.email("ada@example.com")
+				.phone("555-0100")
+				.build());
+
+		mockMvc.perform(put("/api/v1/emp/{empId}", employee.getEmpId())
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("""
+							{"empName":"Grace Hopper","corpKey":"grace-002","email":"grace@example.com"}
+							"""))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.empId").value(employee.getEmpId()))
+				.andExpect(jsonPath("$.empName").value("Grace Hopper"))
+				.andExpect(jsonPath("$.corpKey").value("grace-002"))
+				.andExpect(jsonPath("$.email").value("grace@example.com"))
+				.andExpect(jsonPath("$.password").value("old-password"))
+				.andExpect(jsonPath("$.phone").value("555-0100"));
+	}
+
+	@Test
+	void returnsNotFoundWhenUpdatingMissingEmployee() throws Exception {
+		mockMvc.perform(put("/api/v1/emp/{empId}", 9999)
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("""
+							{"corpKey":"grace-002","email":"grace@example.com"}
+							"""))
 				.andExpect(status().isNotFound());
 	}
 

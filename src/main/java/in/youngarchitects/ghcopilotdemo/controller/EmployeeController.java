@@ -7,12 +7,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import in.youngarchitects.ghcopilotdemo.dto.EmployeePatchRequest;
+import in.youngarchitects.ghcopilotdemo.dto.EmployeeUpdateRequest;
 import in.youngarchitects.ghcopilotdemo.entity.Employee;
 import in.youngarchitects.ghcopilotdemo.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
@@ -49,6 +51,13 @@ public class EmployeeController {
 			@PathVariable Integer empId,
 			@RequestBody EmployeePatchRequest employeePatchRequest) {
 		return ResponseEntity.ok(employeeService.patchEmployee(empId, employeePatchRequest));
+	}
+
+	@PutMapping("/{empId}")
+	public ResponseEntity<Employee> updateEmployee(
+			@PathVariable Integer empId,
+			@RequestBody EmployeeUpdateRequest employeeUpdateRequest) {
+		return ResponseEntity.ok(employeeService.updateEmployee(empId, employeeUpdateRequest));
 	}
 
 	@PostMapping("")
